@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>Krikbuzz Live</title>
+<style>body{font-family:Arial;background:#f2f2f2;text-align:center} .card{background:white;padding:20px;margin:20px auto;width:400px;border-radius:10px;box-shadow:0 0 10px #ccc} h1{color:green} button{padding:10px 15px;background:green;color:white;border:none;border-radius:5px;margin:5px;cursor:pointer}</style>
+</head>
+<body>
+<h1>🏏 Krikbuzz Live</h1>
+<div class="card">
+<h2 id="teams">India vs Australia</h2>
+<h1 id="score">185/4</h1>
+<p>Overs: <span id="overs">18.5</span></p>
+<p id="commentary">Kohli hits a four!</p>
+<p style="color:red">● LIVE</p>
+</div>
+<div class="card">
+<h3>Predict Next Over Runs</h3>
+<button onclick="predict('0-5')">0-5 Runs</button>
+<button onclick="predict('6-10')">6-10 Runs</button>
+<button onclick="predict('11+')">11+ Runs</button>
+<p id="predResult"></p>
+</div>
+<div class="card">
+<h3>Fan Chat</h3>
+<input id="chatInput" placeholder="Type message..." style="padding:8px;width:200px">
+<button onclick="sendChat()">Send</button>
+<div id="chatBox"></div>
+</div>
+<script>
+function load(){
+ fetch('/api/match').then(r=>r.json()).then(d=>{
+  document.getElementById('score').innerText=d.score+'/'+d.wickets;
+  document.getElementById('overs').innerText=d.overs;
+  document.getElementById('commentary').innerText=d.commentary;
+ });
+}
+function predict(v){ document.getElementById('predResult').innerText='Your prediction: '+v+' - Good luck! +10 points if correct'; }
+function sendChat(){ let m=document.getElementById('chatInput').value; if(m){ document.getElementById('chatBox').innerHTML+='<p>You: '+m+'</p>'; document.getElementById('chatInput').value=''; } }
+setInterval(load,3000);
+load();
+</script>
+</body>
+</html>
